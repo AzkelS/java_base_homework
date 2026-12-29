@@ -82,4 +82,16 @@ public class PracticeFormTests extends TestBase {
 
         $("[class=modal-body]").shouldNot(exist);
     }
+
+    //    Негативный тест на пустое поле gender Practice Form (проверяю что class=modal-body отсутствует после отправки формы)
+    @Test
+    void invalidGenderFormTest() {
+        open("/automation-practice-form");
+        $("[id=userForm] [id=firstName]").setValue("Masha");
+        $("[id=userForm] [id=lastName]").setValue("Romanova");
+        $("[id=userForm] [id=userNumber]").setValue("7777777777");
+        $("[id=submit]").click();
+
+        $("[class=modal-body]").shouldNot(exist);
+    }
 }
