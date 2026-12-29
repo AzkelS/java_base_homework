@@ -2,12 +2,14 @@ package tests;
 
 import org.junit.jupiter.api.Test;
 
+import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
 public class PracticeFormTests extends TestBase {
 
+    //    Заполнение всех полей Practice Form
     @Test
     void successfulFillFormTest () {
 
@@ -51,4 +53,33 @@ public class PracticeFormTests extends TestBase {
 
     }
 
+    //    Заполнение обязательных полей Practice Form
+    @Test
+    void requiredFieldsFormTest () {
+
+        open("/automation-practice-form");
+        $("[id=userForm] [id=firstName]").setValue("Masha");
+        $("[id=userForm] [id=lastName]").setValue("Romanova");
+        $("[id=userForm] [name=gender]").selectRadio("Female");
+        $("[id=userForm] [id=userNumber]").setValue("7777777777");
+        $("[id=submit]").click();
+
+        $("[class=modal-body]").shouldHave(text("Masha"));
+        $("[class=modal-body]").shouldHave(text("Romanova"));
+        $("[class=modal-body]").shouldHave(text("Female"));
+        $("[class=modal-body]").shouldHave(text("7777777777"));
+    }
+
+    //    Негативный тест на поле Телефон Practice Form (проверяю что class=modal-body отсутствует после отправки формы)
+    @Test
+    void invalidPhoneFormTest() {
+        open("/automation-practice-form");
+        $("[id=userForm] [id=firstName]").setValue("Masha");
+        $("[id=userForm] [id=lastName]").setValue("Romanova");
+        $("[id=userForm] [name=gender]").selectRadio("Female");
+        $("[id=userForm] [id=userNumber]").setValue("111");
+        $("[id=submit]").click();
+
+        $("[class=modal-body]").shouldNot(exist);
+    }
 }
