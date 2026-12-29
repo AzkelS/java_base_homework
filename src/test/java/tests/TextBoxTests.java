@@ -3,6 +3,7 @@ package tests;
 import org.junit.jupiter.api.Test;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -23,6 +24,28 @@ public class TextBoxTests extends TestBase {
         $("[id=output] [id=currentAddress]").shouldHave(text("first street 1"));
         $("[id=output] [id=permanentAddress]").shouldHave(text("second street 2"));
 
+    }
+
+    // Заполнение только поля Full Name
+    @Test
+    void successfulUserNameFormTest () {
+
+        open("/text-box");
+        $("[id=userName]").setValue("Aleksey");
+        $("[id=submit]").click();
+
+        $("[id=output] [id=name]").shouldHave(text("Aleksey"));
+    }
+
+    // Негативный сценарий на поле Email (проверяю на наличие field-error)
+    @Test
+    void invalidEmailFormTest () {
+
+        open("/text-box");
+        $("[id=userEmail]").setValue("aleksey");
+        $("[id=submit]").click();
+
+        $("[class='mr-sm-2 field-error form-control']").shouldBe(visible);
     }
 
 }
