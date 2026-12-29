@@ -16,11 +16,13 @@ public class PracticeFormTests extends TestBase {
         $("[id=userForm] [id=lastName]").setValue("Ivanov");
         $("[id=userForm] [id=userEmail]").setValue("Sobaka@mail.com");
         $("[id=userForm] [name=gender]").selectRadio("Male");
-        $("[id=userForm] [id=userNumber]").setValue("9991112233");
+        $("[id=userForm] [id=userNumber]").setValue("9999999999");
+
         $("[id=userForm] [id=dateOfBirthInput]").click();
         $("[class=react-datepicker__month-select]").selectOption("March");
         $("[class=react-datepicker__year-select]").selectOption("1990");
         $("[class='react-datepicker__day react-datepicker__day--020']").click();
+
         $("[id=userForm] [id=subjectsInput]").click();
         $("[id=userForm] [id=subjectsInput]").setValue("English").pressEnter();
         $("[id=userForm] [id=hobbies-checkbox-1]").setSelected(true);
@@ -35,7 +37,7 @@ public class PracticeFormTests extends TestBase {
         $("[class=modal-body]").shouldHave(text("Aleksey"));
         $("[class=modal-body]").shouldHave(text("Ivanov"));
         $("[class=modal-body]").shouldHave(text("Sobaka@mail.com"));
-        $("[class=modal-body]").shouldHave(text("9991112233"));
+        $("[class=modal-body]").shouldHave(text("9999999999"));
         $("[class=modal-body]").shouldHave(text("March"));
         $("[class=modal-body]").shouldHave(text("1990"));
         $("[class=modal-body]").shouldHave(text("20"));
