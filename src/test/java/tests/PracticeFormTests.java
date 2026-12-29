@@ -2,6 +2,7 @@ package tests;
 
 import org.junit.jupiter.api.Test;
 
+import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
 
@@ -31,7 +32,21 @@ public class PracticeFormTests extends TestBase {
         $("[id=userForm] [id=react-select-4-input]").setValue("Karnal").pressEnter();
         $("[id=submit]").click();
 
-    }
+        $("[class=modal-body]").shouldHave(text("Aleksey"));
+        $("[class=modal-body]").shouldHave(text("Ivanov"));
+        $("[class=modal-body]").shouldHave(text("Sobaka@mail.com"));
+        $("[class=modal-body]").shouldHave(text("9991112233"));
+        $("[class=modal-body]").shouldHave(text("March"));
+        $("[class=modal-body]").shouldHave(text("1990"));
+        $("[class=modal-body]").shouldHave(text("20"));
+        $("[class=modal-body]").shouldHave(text("English"));
+        $("[class=modal-body]").shouldHave(text("Sports"));
+        $("[class=modal-body]").shouldHave(text("Music"));
+        $("[class=modal-body]").shouldHave(text("sampleFile.jpeg"));
+        $("[class=modal-body]").shouldHave(text("Firefox and Opera best friends"));
+        $("[class=modal-body]").shouldHave(text("Haryana"));
+        $("[class=modal-body]").shouldHave(text("Karnal"));
 
+    }
 
 }
