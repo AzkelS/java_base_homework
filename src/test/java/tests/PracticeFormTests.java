@@ -108,5 +108,26 @@ public class PracticeFormTests extends TestBase {
         $("[class=modal-body]").shouldNot(exist);
     }
 
+    //    Негативный тест на пустое поле lastName Practice Form
+    @Test
+    void invalidLastNameFormTest () {
 
+        open("/automation-practice-form");
+        $("[id=userForm] [id=firstName]").setValue("Masha");
+        $("[id=userForm] [name=gender]").selectRadio("Female");
+        $("[id=userForm] [id=userNumber]").setValue("7777777777");
+        $("[id=submit]").click();
+
+        $("[class=modal-body]").shouldNot(exist);
+    }
+
+    //    Негативный тест на пустую форму Practice Form
+    @Test
+    void emptyFormTest () {
+
+        open("/automation-practice-form");
+        $("[id=submit]").click();
+
+        $("[class=modal-body]").shouldNot(exist);
+    }
 }
